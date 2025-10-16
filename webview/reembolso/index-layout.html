@@ -1,0 +1,206 @@
+<!DOCTYPE HTML>
+<html lang="pt-br">
+<head>
+<link rel="stylesheet" type="text/css" href="estilo.css" />
+<link href="../../comum/css/jquery-confirm.min.css" rel="stylesheet">
+<link href="../../comum/smoothness/jquery-ui-1.10.2.custom.min.css" rel="stylesheet">
+<link href="../../comum/css/jquery-confirm.min.css" rel="stylesheet">
+<link href="bootstrap-5.0.2-dist/css/bootstrap.css" rel="stylesheet">
+
+<script src="../../comum/js/jquery-1.10.1.min.js"></script>
+<script src="../../comum/js/jquery-ui-1.10.2.custom.min.js"></script>
+<script src="../../comum/js/styleswitcher.js"></script>
+<script src="../../comum/js/jquery-confirm.min.js"></script>
+<script src="funcoes.js"></script>
+
+<style>
+  .btn-lg {
+    font-size: 24px; /* Tamanho da fonte */
+    padding: 15px 30px; /* Espaçamento interno */
+  }
+
+  .container2 {
+    width: 90%;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}
+
+.scroll-box {
+  width: 100%;
+  height: 1000px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  overflow-y: auto; /* Ensure scroll is auto to appear on mobile */
+  margin-bottom: 10px;
+  -webkit-overflow-scrolling: touch; /* Enables smooth scrolling on iOS */
+}
+.disabled-button {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.agreement {
+    display: flex;
+    align-items: center;
+}
+
+.agreement input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.custom-checkbox-lg .form-check-input {
+  width: 1.5em;
+  height: 1.5em;
+  border: 1px solid black; 
+}
+
+
+</style>
+
+<script type="text/javascript">
+  
+  $().ready(function() {
+    // Adiciona um evento de tecla ao input
+      $('#meuInput').on('keydown', function(e){
+        // Permite: backspace, delete, tab, escape, enter, setas
+        if ($.inArray(e.keyCode, [46, 8, 9, 27, 13, 110, 190]) !== -1 ||
+             // Permite: Ctrl/cmd+A
+            (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+             // Permite: Ctrl/cmd+C
+            (e.keyCode == 67 && (e.ctrlKey === true || e.metaKey === true)) ||
+             // Permite: Ctrl/cmd+X
+            (e.keyCode == 88 && (e.ctrlKey === true || e.metaKey === true)) ||
+             // Permite: home, end, left, right
+            (e.keyCode >= 35 && e.keyCode <= 39)) {
+                 // Deixa passar
+                 return;
+        }
+        // Garante que é um número e para de propagar o evento
+        if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+            e.preventDefault();
+        }
+      });
+   
+  });
+
+</script>
+</head>
+
+<body>
+  <form id="form2" name="form2" method="post" action="" target="">
+    <input type="hidden" id="guia" name="guia" value="">
+  </form>	
+    
+    <!-- BEGIN SUCESSO -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card-back" style="margin-bottom: 20px;">            
+            <div class="card">
+                <span class="label44">Solicitação de reembolso</span>
+            </div>             
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-center align-items-center">
+        <div class="container2">
+          <h1>Termos e Condições</h1>
+          <div class="scroll-box label200">
+        
+              {TERMOS}
+          </div>
+          <form action="" method="post">
+            <div class="d-flex justify-content-center align-items-center  form-check custom-checkbox-lg mb-5 mt-5">
+                <input type="checkbox" 
+                          class="form-check-input" 
+                          id="agreeCheckbox"
+                          name="agreeCheckbox"
+						  style="font-size: 2.5rem;">
+                <label class="form-check-label label200" for="agreeCheckbox"> &nbspEu concordo com os termos e condições</label>
+            </div>
+            <div class="d-flex justify-content-center align-items-center mb-2">
+              <!-- BEGIN VALIDA_TERMOS -->
+                <span class="text text-danger fs-3">{MSG_TERMOS}</span>
+              <!-- END VALIDA_TERMOS-->
+            </div>
+            <div class="d-flex justify-content-center">
+              <input type="submit" 
+                        class="btn btn-lg text-decoration-none disabled-button" 
+                        id="reembolsoButton" 
+                        name="reembolsoButton"
+                        value="Solicitar reembolso"
+						style="background-color: #29A744; color:#FFF; font-size: 3.5rem; padding: 1rem 2rem;">                        
+            </div>
+            <div class="d-flex justify-content-center">
+              <div id="spanCam" style="display: none; color:red">
+                <span class="label200 text-center">Nas configurações do seu celular, habilite a utilização de câmera para este App</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+
+      <div class="row">
+        <div class="col-12 d-flex justify-content-center align-items-center mt-3 text-white border-1 label250 fw-bold" style="height: 90px; background-color:#016835">
+          PROTOCOLOS DOS ÚLTIMOS {DIAS_PROTOCOLO} DIAS
+        </div>
+      </div>
+    
+      <!-- BEGIN SEM_PROTOCOLO -->
+        <div class="row">
+          <div class="col-12 d-flex justify-content-center border-1 mb-5 mt-5 bg-light label250">
+            Nenhum protocolo registrado nos últimos {DIAS_PROTOCOLO} dias
+          </div>
+        </div>
+      <!-- END SEM_PROTOCOLO -->
+
+      <!-- BEGIN LISTA_PROTOCOLO -->
+      <div class="row d-flex justify-content-center">
+        <div class="col-11 {COR_LINHA} mb-3 mt-3 p-3 border border-secondary  rounded label200" >
+          <div class="row">
+            <div class="col-12 " style="color:#016835;">
+              {NOME_PROTOCOLO}
+            </div>
+            <div class="col-12 ">
+              <strong>Protocolo:</strong> {NUM_PROTOCOLO}
+            </div>
+            <div class="col-12 ">
+              <strong>Data:</strong> {DATA_PROTOCOLO}
+            </div>
+            <div class="col-12 ">
+            <strong>Situação:</strong> {STATUS_PROTOCOLO}
+            </div>
+          </div>
+        </div>
+      </div>
+       <!-- END LISTA_PROTOCOLO -->
+    <!-- END SUCESSO-->
+
+    <!-- BEGIN ERRO -->
+      <div class="erro">
+        <span>{MSG_ERRO} </span>
+      </div>
+    <!-- END ERRO -->
+    <script>
+      document.getElementById('agreeCheckbox').addEventListener('change', function() {
+          var reembolsoButton = document.getElementById('reembolsoButton');
+          if (this.checked) {
+              reembolsoButton.classList.remove('disabled-button');
+              document.getElementById('spanCam').style.display = 'inline';
+          } else {
+              reembolsoButton.classList.add('disabled-button');
+              document.getElementById('spanCam').style.display = 'none';
+          }
+      });
+
+      document.getElementById('reembolsoButton').addEventListener('click', function() {
+          if (!this.classList.contains('disabled-button')) {
+              this.form.submit();
+          }
+      });
+  </script>
+</body>
+
+</html>

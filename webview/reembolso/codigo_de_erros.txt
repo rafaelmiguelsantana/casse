@@ -1,0 +1,15 @@
+	1001 - Tentativa de fazer um update na HSSPESS
+	1002 - Não consegue enviar a imagem para upload
+	1003 - Tentativa de cadastrar a pessoa (HSSPESS)
+	1004 - Erro ao tentar gravar na tabela HSSPREEM (tabela principal do protocolo)
+	1005 - Erro ao tentar gravar a tabela HSSARQUI
+	1006 - Erro ao tentar gravar a tabela HSSIMAGEM
+	1007 - Erro ao tentar gravar a tabela HSSAPREEM
+	1008 - Erro ao tentar desabilitar PKG_VARIAVEIS.EXECUTAR_TRG_HSSPESS - Atualização da HSSPESS
+	1009 - Erro ao tentar desabilitar PKG_VARIAVEIS.EXECUTAR_TRG_HSSPESS - Insert da HSSPESS
+	1010 - Erro ao cadastrar prestador ou atualizar o id do prestador ao protocolo
+	1011 - Erro ao executar PKG_AG_WEBVIEW_REEMBOLSO.INSEREATENDIMENTO - Insere protocolo
+	1012 - Erro ao executar PKG_AG_WEBVIEW_REEMBOLSO.INSEREATENDIMENTO - Insere protocolo dados bancários
+	1013 - Erro ao vincular o protocolo com o atendimento
+	1014 - Erro ao atribuir o prestador ao protocolo (prestador existente)
+	1015 - Erro a chamar a procedure PKG_AG_VALIDA_AGENCIA.valida_DV

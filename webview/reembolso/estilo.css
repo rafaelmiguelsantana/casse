@@ -1,0 +1,60 @@
+body {
+    padding: 30px;
+  }
+
+  .label250 {
+    font-size: 250%;
+  }
+
+  .label200 {
+    font-size: 200%;
+  }
+
+  .label200erro {
+    font-size: 200%;
+    color: red;
+  }
+
+  .label251 {
+    font-size: 250%;
+    color: #29A744;
+  }
+  
+  .card-back {
+    background-color: #016835;
+    border: 1px;
+    border-radius: 10px;
+    width: 100%;      
+    box-shadow: 0.4em 0.4em 1em #e4e0e0;    
+  }
+
+  .card {
+    background-color: #EFEFEF;
+    border-radius: 10px;
+    width: 100%;    
+    padding: 10px;  
+    margin-left: 10px;       
+  }
+
+  .label4 {
+    font-family: Arial, Helvetica, sans-serif;
+    color:#29A744;
+    font-size: 250%;  
+    font-weight: bold;
+  }
+  
+    .label44 {
+    font-family: Arial, Helvetica, sans-serif;
+    color:#29A744;
+    font-size: 250%;  
+    font-weight: bold;
+  }
+
+  .label3 {
+    font-family: Arial, Helvetica, sans-serif;
+    color:#000;
+    font-size: 200%;
+  }
+  
+
+}

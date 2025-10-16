@@ -1,0 +1,76 @@
+<!DOCTYPE HTML>
+<html lang="pt-br">
+<head>
+<link rel="stylesheet" type="text/css" href="estilo.css" />
+<link href="../../comum/css/jquery-confirm.min.css" rel="stylesheet">
+<link href="../../comum/smoothness/jquery-ui-1.10.2.custom.min.css" rel="stylesheet">
+<link href="../../comum/css/jquery-confirm.min.css" rel="stylesheet">
+<link href="bootstrap-5.0.2-dist/css/bootstrap.css" rel="stylesheet">
+
+<script src="../../comum/js/jquery-1.10.1.min.js"></script>
+<script src="../../comum/js/jquery-ui-1.10.2.custom.min.js"></script>
+<script src="../../comum/js/styleswitcher.js"></script>
+<script src="../../comum/js/jquery-confirm.min.js"></script>
+<script src="funcoes.js"></script>
+
+<style>
+  .btn-lg {
+    font-size: 24px; /* Tamanho da fonte */
+    padding: 15px 30px; /* Espaçamento interno */
+  }
+</style>
+<script type="text/javascript">
+  
+  $().ready(function() {
+    
+   
+  });
+
+</script>
+</head>
+
+<body>
+  <form id="form2" name="form2" method="post" action="index.php?chavePasse={CHAVEPASSE}" target="">
+    <input type="hidden" id="guia" name="guia" value="">
+  
+  
+
+    <div class="row">
+        <div class="col-12 mb-5">
+            <div class="card-back" style="margin-bottom: 20px;">            
+                <div class="card">
+                    <span class="label4">Solicitação de reembolso</span>
+                </div>             
+            </div>
+        </div>
+        <!-- BEGIN BLOCO_SUCESSO -->
+            <div class="col-12 mt-5 mb-5 d-flex justify-content-center text-center text-white label200" style="background-color:#2E5794">
+                <strong>Ocorreu um erro ao gerar o protocolo: código {CODIGO_ERRO}</strong>
+            </div>
+            <div class="col-12 d-flex justify-content-center text-center label200">
+                <strong>Tente novamente em instantes ou entre em contato com a operadora e informe o código do erro</strong>
+            </div>
+
+        <!-- END BLOCO_SUCESSO -->
+        <!-- BEGIN BLOCO_ERRO -->
+            <div class="col-12 mt-5">
+                Erro ao gerar protocolo. Tente novamente em instantes!
+            </div>
+        <!-- END BLOCO_ERRO -->
+    </div>
+    <div class="row">
+        <!-- <div class="col-12 mb-5">
+            <div class="d-grid gap-2 mb-2">
+                <button 
+                        style="height: 125px; font-size: 200%;"
+                        class="btn btn-success" 
+                        type="submit">Voltar
+                </button>
+              </div>
+        </div> !-->
+    </div>    
+      
+  </form>
+</body>
+
+</html>
